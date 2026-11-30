@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/abril-fatface/400.css";
+
+/* =========================================================
+   DESIGN TOKENS
+   Warm cream pages, one deep maroon accent, espresso-brown type,
+   condensed uppercase headlines and a wide serif wordmark.
+========================================================= */
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* condensed uppercase headlines (Archivo at 72% width, see .display) */
+  --font-display: "Archivo Variable", "Archivo", "Arial Narrow", sans-serif;
+  /* the wordmark only */
+  --font-logo: "Abril Fatface", "Bodoni 72", Georgia, serif;
+  /* small meta labels use the body face with tabular figures */
+  --font-mono: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  /* cream ramp (light) */
+  --color-paper: #fff6e9; /* page */
+  --color-card: #fffbf4; /* card */
+  --color-raised: #f4e8d8; /* input fill, inactive control */
+  --color-ink: #1e0e0a; /* espresso, primary text */
+  --color-ink-2: #594740; /* secondary text */
+  --color-ink-3: #7a665c; /* muted text, meta */
+  --color-line: rgb(30 14 10 / 0.1);
+  --color-line-strong: rgb(30 14 10 / 0.18);
+
+  /* deep maroon (dark band + footer) */
+  --color-night: #2a0b09;
+  --color-night-card: #36100d;
+  --color-night-raised: #4a1b16;
+  --color-night-ink: #fbeee0;
+  --color-night-ink-2: #d4bdae;
+  --color-night-ink-3: #a98d80;
+
+  /* one accent: maroon */
+  --color-paprika: #701313;
+  --color-paprika-deep: #530c0c;
+  --color-paprika-soft: #f5dfd6;
+
+  /* semantic, toned */
+  --color-good: #2f7d4f;
+  --color-good-soft: #e3efe6;
+  --color-bad: #b4302a;
+  --color-bad-soft: #f8e0dc;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+::selection {
+  background: var(--color-paprika);
+  color: #fff6e9;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-paprika);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+select option {
+  color: var(--color-ink);
+  background: #fff;
+}
+
+.num,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Condensed uppercase headline, the voice of the page */
+.display {
+  font-family: var(--font-display);
+  font-stretch: 72%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.005em;
+}
+
+/* Wordmark */
+.logo-type {
+  font-family: var(--font-logo);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Photographs: warm, rounded, never stretched */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--color-raised);
+}
+
+/* Horizontal card rail with snap points (no visible scrollbar) */
+.rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > * {
+  scroll-snap-align: start;
+}
+
+/* ---------- Signature: menu dot leaders ---------- */
+.leader {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.leader > .leader-dots {
+  flex: 1 1 auto;
+  min-width: 16px;
+  height: 2px;
+  transform: translateY(-4px);
+  background-image: radial-gradient(circle, currentColor 0.9px, transparent 1.2px);
+  background-size: 6px 2px;
+  background-repeat: repeat-x;
+  background-position: left center;
+  opacity: 0.4;
+}
+
+/* ---------- Reveal helpers (managed by GSAP ScrollTrigger) ---------- */
+[data-reveal] {
+  opacity: 1;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise-in {
+  animation: rise-in 480ms var(--ease-out) both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fade-in 200ms var(--ease-out) both;
+}
+
+.skeleton {
+  background: var(--color-raised);
+  opacity: 0.8;
+}
+
+/* ---------- Hero bottom-left inverted corner cutout ---------- */
+.hero-cutout {
+  --cutout-r: 24px;
+}
+
+@media (min-width: 640px) {
+  .hero-cutout {
+    --cutout-r: 32px;
+  }
+}
+
+.hero-cutout::before,
+.hero-cutout::after {
+  content: "";
+  position: absolute;
+  width: var(--cutout-r);
+  height: var(--cutout-r);
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--cutout-r) - 0.5px),
+    var(--color-paper) calc(var(--cutout-r) + 0.5px)
+  );
+}
+
+.hero-cutout::before {
+  left: 0;
+  bottom: calc(100% - 1px);
+}
+
+.hero-cutout::after {
+  left: calc(100% - 1px);
+  bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

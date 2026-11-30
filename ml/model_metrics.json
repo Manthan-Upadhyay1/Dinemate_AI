@@ -1,0 +1,23 @@
+{
+  "model": "GradientBoostingClassifier",
+  "samples": 2400,
+  "train_samples": 1920,
+  "test_samples": 480,
+  "positive_rate": 0.33,
+  "accuracy": 0.9292,
+  "precision": 0.9429,
+  "recall": 0.8354,
+  "f1": 0.8859,
+  "roc_auc": 0.9791,
+  "feature_importances": {
+    "cuisine_affinity": 0.558,
+    "text_cosine_sim": 0.2,
+    "distance_score": 0.0815,
+    "candidate_rating_norm": 0.0597,
+    "price_affinity": 0.044,
+    "dietary_affinity": 0.0253,
+    "rating_above_user_avg": 0.0214,
+    "ambience_affinity": 0.0091,
+    "history_confidence": 0.0009
+  }
+}

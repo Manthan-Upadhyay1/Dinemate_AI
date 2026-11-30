@@ -1,0 +1,8 @@
+node_modules/
+dist
+dist-preview
+.env
+*.local
+.DS_Store
+DEMO_SCRIPT.md
+.github
